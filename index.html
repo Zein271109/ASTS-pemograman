@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Peserta SIM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #555;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Data Peserta SIM</h2>
+<table id="tabelData">
+  <tr>
+    <th>Nomor</th>
+    <th>Nama Lengkap</th>
+    <th>Umur</th>
+    <th>Tes</th>
+    <th>Hak</th>
+  </tr>
+</table>
+
+<script>
+  let jumlahPeserta = parseInt(prompt("Masukkan jumlah peserta: "));
+  let dataPeserta = [];
+
+  for (let i = 0; i < jumlahPeserta; i++) {
+    let nama = prompt(`Masukkan Nama Lengkap peserta ke-${i + 1}:`);
+    let umur = parseInt(prompt(`Masukkan Umur ${nama}:`));
+    let tes = prompt(`Pelaksanaan Tes ${nama} (Sudah/Belum):`);
+
+    let hak = "Tidak Dapat";
+    if (umur > 17 || (umur >= 15 && status.toLowerCase() === "Sudah")) {
+      hak = "Dapat";
+    }
+
+    dataPeserta.push({
+      nama: nama,
+      umur: umur,
+      tes: tes,
+      hak: hak
+    });
+  }
+
+  let tabel = document.getElementById("tabelData");
+  dataPeserta.forEach((peserta, index) => {
+    let row = tabel.insertRow();
+    row.insertCell(0).innerHTML = index + 1;
+    row.insertCell(1).innerHTML = peserta.nama;
+    row.insertCell(2).innerHTML = peserta.umur;
+    row.insertCell(3).innerHTML = peserta.tes;
+    row.insertCell(4).innerHTML = peserta.hak;
+  });
+</script>
+
+</body>
+</html>
